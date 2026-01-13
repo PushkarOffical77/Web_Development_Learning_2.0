@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Typing Speed Tester</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <h1>Swift Keys</h1>
+    <div class="buttonContainer">
+        <div class="wpm">
+            <span class="statValue"></span>
+        </div>
+        <div class="accuracy">
+            <span class="accuracyValue"></span>
+        </div>
+    </div>
+    <div class="text">
+        <p class="text2"></p>
+    </div>
+
+    <textarea class="inputText" spellcheck="false"></textarea>
+
+    <div class="buttonContainer2">
+        <button class="button restart" tabindex="2">Restart</button>
+        <button class="button next" tabindex="1">Next</button>
+
+    </div>
+
+    <div class="results">
+        <p id="status">Test Complete</p>
+        <p id="wpm">Your Typing Speed: <span id="wpm2"></span></p>
+        <p id="accuracy">Accuracy: <span id="accuracy2"></span></p>
+        <p id="complement">Nice start!</p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

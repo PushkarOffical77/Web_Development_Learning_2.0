@@ -1,0 +1,265 @@
+body {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    overflow-x: hidden;
+    text-align: center;
+
+    display: flex;
+    justify-content: center;
+
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+
+}
+
+h1 {
+    position: absolute;
+    font-size: 40px;
+    color: white;
+}
+
+.text {
+    margin-top: 250px;
+    height: clamp(120px, 20vh, 500px);
+    width: clamp(300px, 90vw, 1100px); /* min 300px, ideal 60% of viewport width, max 800px */
+    border: 2px solid black;
+
+    font-size: 1.2rem;
+    padding-left: 0;
+    line-height: 1.6;
+    background: rgba(255, 255, 255, 0.15); /* Semi-transparent background */
+    backdrop-filter: blur(10px);           /* Blur what's behind it */
+    border: 3px solid rgba(255, 255, 255, 0.2);
+    border-radius: 25px;
+    color: white;
+
+}
+
+.buttonContainer {
+
+    height: 100px;
+    width: clamp(300px, 90vw, 1100px); /* min 300px, ideal 60% of viewport width, max 800px */
+    position: absolute;
+    margin-top: 120px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    gap: 4rem;
+
+    font-size: larger;
+}
+
+.button {
+    height: 60px;
+    width: 180px;
+    border-radius: 2rem;
+
+    margin-bottom: 5px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: white;
+}
+
+.button:hover {
+    transform: scale(1.1);
+    transition: all 0.3s ease;
+    
+    outline: none;
+    border: 3px solid #00ff88;
+    box-shadow: 0 0 10px #00ff88;
+}
+
+.button:focus {
+    transform: scale(1.1);
+    transition: all 0.3s ease;
+
+    outline: none;
+    border: 3px solid #00ff88;
+    box-shadow: 0 0 10px #00ff88;
+}
+
+.statValue {
+    display: block; 
+}
+
+.accuracyValue {
+    display: block;
+}
+
+.wpm {
+    height: 110px;
+    width: 110px;
+    border-radius: 50%;
+    margin-bottom: 3px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.15); /* Semi-transparent background */
+    backdrop-filter: blur(10px);           /* Blur what's behind it */
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    color: white;
+}
+
+.accuracy {
+    height: 110px;
+    width: 110px;
+    border-radius: 50%;
+    margin-bottom: 3px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.15); /* Semi-transparent background */
+    backdrop-filter: blur(10px);           /* Blur what's behind it */
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    color: white;
+}
+
+.inputText {
+    all: unset;
+    position: absolute;
+    height: clamp(100px, 12vh, 150px);
+    width: clamp(300px, 90vw, 1100px); 
+    margin-top: 410px;
+    font-size: 1.2rem;
+    text-align: center;
+    
+    background: rgba(255, 255, 255, 0.15); /* Semi-transparent background */
+    backdrop-filter: blur(10px);           /* Blur what's behind it */
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 25px;
+    color: white;    
+}
+
+.correct {
+    color: green;
+    font-weight: bold;
+}
+
+.current {
+    text-decoration: underline;
+}
+
+.buttonContainer2 {
+    position: absolute;
+    top: 570px;
+    height: 100px;
+    width: clamp(300px, 90vw, 1100px); /* min 300px, ideal 60% of viewport width, max 800px */
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+}
+
+.results {
+    position: absolute;
+    top: 240px;
+    
+    height: auto;                    /* Let content determine height */
+    min-height: 150px;              /* Minimum height */
+    width: clamp(300px, 90vw, 1100px);
+    
+    /* Modern glassmorphism effect */
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px);
+    border: 3px solid rgba(255, 255, 255, 0.5);
+    border-radius: 30px;
+    
+    /* Beautiful shadow */
+    box-shadow: 
+        0 20px 60px rgba(0, 0, 0, 0.3),
+        0 10px 30px rgba(102, 126, 234, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    
+    /* Content styling */
+    padding: 25px 50px;
+    color: #2d5016;                 /* Dark green for better contrast */
+    font-size: 1.3rem;
+    letter-spacing: 1px;
+    line-height: 1.8;
+    text-align: center;
+    
+    /* Smooth entrance animation */
+    animation: slideIn 0.5s ease-out;
+    transform-origin: center;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: scale(0.8) translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+#status {
+    font-size: 2.5rem;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+    
+    /* Gradient text effect */
+    background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    
+    /* Text shadow for depth */
+    text-shadow: 0 2px 10px rgba(46, 204, 113, 0.3);
+    
+    /* Pulse animation */
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+/* Individual result lines */
+.results p {
+    margin: 8px 0;
+    font-size: 1.4rem;
+    color: #34495e;
+    font-weight: 500;
+}
+
+/* Highlight the numbers */
+.results p strong {
+    color: #27ae60;
+    font-size: 1.6rem;
+    font-weight: bold;
+}
+
+/* Emoji styling */
+.results .emoji {
+    font-size: 2.5rem;
+    display: inline-block;
+    animation: bounce 1s ease-in-out infinite;
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+.hide {
+    display: none;
+}
